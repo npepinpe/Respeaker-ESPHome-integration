@@ -22,7 +22,7 @@ substitutions:
 
 packages:
   respeaker:
-    url: https://github.com/formatBCE/Respeaker-ESPHome-integration
+    url: https://github.com/npepinpe/Respeaker-ESPHome-integration
     ref: ${respeaker_lite_ref}
     refresh: 1d
     files:

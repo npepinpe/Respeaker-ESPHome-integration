@@ -35,7 +35,7 @@ esphome:
   name_add_mac_suffix: true
 
 dashboard_import:
-  package_import_url: github://formatBCE/Respeaker-ESPHome-integration/config/common/respeaker-satellite-incubator-base.yaml@${respeaker_lite_ref}
+  package_import_url: github://npepinpe/Respeaker-ESPHome-integration/config/common/respeaker-satellite-incubator-base.yaml@${respeaker_lite_ref}
   import_full_config: false
 
 wifi:
