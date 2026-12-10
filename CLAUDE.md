@@ -88,7 +88,7 @@ binaries, so it also proves that all URLs and the MD5 checksums are correct.
   (`sounds/LICENSE.md` holds the attribution and the ffmpeg command). `core/voice-assistant.yaml` and `core/controls.yaml`
   get them at `${satellite_core_ref}`. Keep them Opus: both media player pipelines are `format: FLAC`, so no MP3 file
   means no MP3 decoder in the build. A new MP3 or WAV sound adds that decoder back.
-- `respeaker_lite_i2s_dfu_firmware_48k_v1.1.0.bin`, `respeaker_xvf3800_i2s_master_v1.1.0_48k.bin` — the XMOS firmware
+- `respeaker_lite_i2s_dfu_firmware_48k_v1.1.0.bin`, `respeaker_xvf3800_i2s_master_v1.0.9_48k.bin` — the XMOS firmware
   that each device flashes to itself.
 - `blueprints/automation/formatbce/` — Home Assistant automation blueprints, imported by raw GitHub URL.
 - `readme/` — user documentation of the shared features. `readme/<device>/` and `casing/<device>/` — the documentation
