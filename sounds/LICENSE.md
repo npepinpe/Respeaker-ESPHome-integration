@@ -29,3 +29,21 @@ To make a file again, use this command:
 ```bash
 ffmpeg -i <source file> -map_metadata -1 -map 0:a -ac 1 -ar 48000 -c:a libopus -b:a 48k -fflags +bitexact -flags:a +bitexact <name>.opus
 ```
+
+## Sounds made for this repository
+
+`error_tone.opus` is not a Voice PE sound. It is two sine tones, 392 Hz for
+0.16 s and then 262 Hz for 0.28 s, with a short fade at the end of each tone.
+It contains no third-party material, and the license of this repository applies
+to it. The Voice PE sounds are all chimes or spoken lines, so none of them fits
+a pipeline error.
+
+To make the file again, use these commands:
+
+```bash
+ffmpeg -f lavfi -i "sine=frequency=392:duration=0.16" -f lavfi -i "sine=frequency=262:duration=0.28" \
+  -filter_complex "[0]afade=t=out:st=0.12:d=0.04[a];[1]afade=t=out:st=0.18:d=0.10[b];[a][b]concat=n=2:v=0:a=1,volume=6,aresample=48000,aformat=sample_fmts=s16:channel_layouts=mono" \
+  -c:a flac error_tone.flac
+ffmpeg -i error_tone.flac -map_metadata -1 -map 0:a -ac 1 -ar 48000 -c:a libopus -b:a 48k -application audio \
+  -fflags +bitexact -flags:a +bitexact error_tone.opus
+```
